@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Registration Veritas University</title>
+    <link href="https://fonts.googleapis.com/css?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="project.css">
+</head>
+<body>
+
+    <div id="toastContainer" class="toast-container"></div>
+
+    <header class="header">
+        <div class="header-brand">
+            <div class="header-logo">VU</div>
+            <div>
+                <div class="header-name">Veritas University</div>
+                <div class="header-sub">E-Campus Portal</div>
+            </div>
+        </div>
+        <div class="header-student">
+            <button id="themeToggle" class="theme-btn" type="button" aria-label="Toggle Theme">🌓</button>
+            <div class="student-info">
+                <div class="student-name" id="headerStudentName">Active Presenter</div>
+                <div class="student-id" id="headerStudentId">VUG/STU/XX/XXXXX</div>
+            </div>
+            <div class="student-avatar" id="headerAvatar">??</div>
+        </div>
+    </header>
+
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+    <div class="page">
+        <div class="page-title">Course Registration</div>
+        <p class="page-subtitle">2025/2026 Academic Session First Semester</p>
+
+        <div class="session-bar">
+            <div class="session-item"><span class="session-label">Academic Session</span><span class="session-val">2025/2026</span></div>
+            <div class="session-item"><span class="session-label">Semester</span><span class="session-val">First (1st)</span></div>
+            <div class="session-item"><span class="session-label">Level</span><span class="session-val">100</span></div>
+            <div class="session-item"><span class="session-label">Programme</span><span class="session-val">Software Engineering</span></div>
+            <div class="session-item"><span class="session-label">Status</span><span class="session-val active"> Active</span></div>
+        </div>
+
+        <div id="alertBox" class="alert"></div>
+
+        <div class="card">
+            <div class="card-header">
+                <div class="card-header-icon"> </div>
+                <span class="card-header-title">Student Information</span>
+            </div>
+            <div class="card-body">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="studentNameInput" placeholder="Enter Student's Full Name" oninput="updateHeaderName(this.value)">
+                    </div>
+                    <div class="form-group">
+                        <label>Matric Number</label>
+                        <input type="text" id="matricNoInput" placeholder="Enter Matric Number (e.g., VUG/SEN/25/14052)" oninput="updateHeaderId(this.value)">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Department</label>
+                        <input type="text" value="Software Engineering" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>Faculty</label>
+                        <input type="text" value="Natural & Applied Sciences" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>Adviser Email</label>
+                        <input type="email" placeholder="Enter adviser's email" id="adviserEmail">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <div class="card-header-icon"></div>
+                    <span class="card-header-title">Course Selection 100 Level, First Semester</span>
+                </div>
+                <div class="search-wrapper">
+                    <input type="text" id="courseSearchInput" placeholder="🔍 Search code or title...">
+                </div>
+            </div>
+            <div class="card-body" style="padding:0;">
+                <table class="course-table" id="registrationTable">
+                    <thead>
+                        <tr>
+                            <th>Select</th>
+                            <th>Course Code</th>
+                            <th>Course Title</th>
+                            <th>Credit Units</th>
+                            <th>Type</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="check-wrap"><input type="checkbox" class="course-check" data-credit="3" checked disabled></td>
+                            <td><span class="course-code">CSC 101</span></td>
+                            <td>Introduction to Computer Science</td>
+                            <td><span class="credit-badge">3</span></td>
+                            <td><span class="req-badge compulsory">Compulsory</span></td>
+                        </tr>
+                        <tr>
+                            <td class="check-wrap"><input type="checkbox" class="course-check" data-credit="3" checked disabled></td>
+                            <td><span class="course-code">MTH 101</span></td>
+                            <td>Elementary Mathematics I</td>
+                            <td><span class="credit-badge">3</span></td>
+                            <td><span class="req-badge compulsory">Compulsory</span></td>
+                        </tr>
+                        <tr>
+                            <td class="check-wrap"><input type="checkbox" class="course-check" data-credit="2" checked disabled></td>
+                            <td><span class="course-code">ENG 101</span></td>
+                            <td>Use of English I</td>
+                            <td><span class="credit-badge">2</span></td>
+                            <td><span class="req-badge compulsory">Compulsory</span></td>
+                        </tr>
+                        <tr>
+                            <td class="check-wrap"><input type="checkbox" class="course-check" data-credit="3" checked disabled></td>
+                            <td><span class="course-code">PHY 101</span></td>
+                            <td>General Physics I</td>
+                            <td><span class="credit-badge">3</span></td>
+                            <td><span class="req-badge compulsory">Compulsory</span></td>
+                        </tr>
+                        <tr>
+                            <td class="check-wrap"><input type="checkbox" class="course-check" data-credit="1" checked disabled></td>
+                            <td><span class="course-code">PHY 107</span></td>
+                            <td>Physics Practical I</td>
+                            <td><span class="credit-badge">1</span></td>
+                            <td><span class="req-badge compulsory">Compulsory</span></td>
+                        </tr>
+                        <tr>
+                            <td class="check-wrap"><input type="checkbox" class="course-check" data-credit="2" checked disabled></td>
+                            <td><span class="course-code">CSC 103</span></td>
+                            <td>Introduction to Programming</td>
+                            <td><span class="credit-badge">2</span></td>
+                            <td><span class="req-badge compulsory">Compulsory</span></td>
+                        </tr>
+                        <tr>
+                            <td class="check-wrap"><input type="checkbox" class="course-check" data-credit="2" checked disabled></td>
+                            <td><span class="course-code">GST 111</span></td>
+                            <td>Communication in English</td>
+                            <td><span class="credit-badge">2</span></td>
+                            <td><span class="req-badge compulsory">Compulsory</span></td>
+                        </tr>
+                        <tr>
+                            <td class="check-wrap"><input type="checkbox" class="course-check" data-credit="2"></td>
+                            <td><span class="course-code">GST 113</span></td>
+                            <td>Nigerian People &amp; Culture</td>
+                            <td><span class="credit-badge">2</span></td>
+                            <td><span class="req-badge elective">Elective</span></td>
+                        </tr>
+                        <tr>
+                            <td class="check-wrap"><input type="checkbox" class="course-check" data-credit="2" data-prereq="MTH101"></td>
+                            <td><span class="course-code">STA 101</span></td>
+                            <td>Introduction to Statistics</td>
+                            <td><span class="credit-badge">2</span></td>
+                            <td><span class="req-badge elective">Elective</span></td>
+                        </tr>
+                        <tr>
+                            <td class="check-wrap"><input type="checkbox" class="course-check" data-credit="2" data-prereq="LOG999"></td>
+                            <td><span class="course-code">PHI 101</span></td>
+                            <td>Logic, Philosophy &amp; Human Existence</td>
+                            <td><span class="credit-badge">2</span></td>
+                            <td><span class="req-badge elective">Elective</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div style="padding: 16px 20px;">
+                    <div class="credit-summary">
+                        <div class="credit-summary-item">
+                            <div class="credit-summary-label">Courses Selected</div>
+                            <div class="credit-summary-val" id="courseCount">7</div>
+                        </div>
+                        <div class="credit-divider"></div>
+                        <div class="credit-summary-item">
+                            <div class="credit-summary-label">Total Credit Units</div>
+                            <div class="credit-summary-val" id="totalCredits">16</div>
+                        </div>
+                        <div class="credit-divider"></div>
+                        <div class="credit-summary-item">
+                            <div class="credit-summary-label">Minimum Required</div>
+                            <div class="credit-summary-val">16</div>
+                        </div>
+                        <div class="credit-divider"></div>
+                        <div class="credit-summary-item">
+                            <div class="credit-summary-label">Maximum Allowed</div>
+                            <div class="credit-summary-val">24</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="declaration">
+            <p>I hereby declare that the information provided in this course registration form is accurate and complete. I understand that false information may lead to cancellation of my registration and disciplinary action as stipulated in the university regulations.</p>
+            <div class="declaration-check">
+                <input type="checkbox" id="declareCheck">
+                <label for="declareCheck">I have read and agree to the above declaration. I confirm that I have consulted with my academic adviser before submitting this form.</label>
+            </div>
+        </div>
+
+        <div class="btn-row">
+            <button class="btn btn-outline" onclick="clearForm()">Clear Selection</button>
+            <button class="btn btn-primary" id="submitBtn" onclick="submitForm()" disabled>Submit Registration</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <div class="modal-icon"></div>
+            <div class="modal-title">Registration Successful!</div>
+            <p class="modal-sub">Your course registration for the <strong>2025/2026 First Semester</strong> has been submitted successfully and is pending adviser approval.</p>
+            <div class="modal-ref" id="modalRef"></div>
+            <button class="btn btn-outline" style="width:100%; margin-bottom: 12px;" onclick="window.print()">🖨️ Save as PDF / Print Form</button>
+            <button class="btn btn-primary" style="width:100%" onclick="closeModal()">Done</button>
+        </div>
+    </div>
+
+    <script>
+        function updateHeaderName(val) {
+            const nameDiv = document.getElementById('headerStudentName');
+            const avatarDiv = document.getElementById('headerAvatar');
+            
+            nameDiv.innerText = val.trim() !== "" ? val : "Active Presenter";
+            localStorage.setItem('cachedStudentName', val);
+            
+            if (val.trim() !== "") {
+                let parts = val.trim().split(" ");
+                let initials = parts[0].charAt(0).toUpperCase();
+                if (parts.length > 1) {
+                    initials += parts[parts.length - 1].charAt(0).toUpperCase();
+                }
+                avatarDiv.innerText = initials;
+            } else {
+                avatarDiv.innerText = "??";
+            }
+        }
+
+        function updateHeaderId(val) {
+            const idDiv = document.getElementById('headerStudentId');
+            idDiv.innerText = val.trim() !== "" ? val : "VUG/STU/XX/XXXXX";
+            localStorage.setItem('cachedStudentId', val);
+        }
+    </script>
+    <script src="project.js"></script>
+</body>
+</html>
